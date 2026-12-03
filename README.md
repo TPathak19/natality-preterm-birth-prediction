@@ -1,0 +1,87 @@
+# Natality preterm birth prediction
+
+Reproducible Python code for developing and evaluating preterm birth prediction
+models with the US Centers for Disease Control and Prevention (CDC) National
+Center for Health Statistics natality public-use files.
+
+This repository contains the analysis code and prespecified configuration only.
+It does **not** contain individual-level data, fitted models, generated results,
+or thesis and proposal documents.
+
+## Repository contents
+
+- `src/data`: fixed-width record parsing and harmonisation
+- `src/analysis`: descriptive and interpretability analyses
+- `src/modeling`: preprocessing, baseline models, confirmatory evaluation, and
+  an exploratory FT-Transformer extension
+- `src/reporting`: reproducible table and figure builders
+- `config`: variable registry and analysis protocols
+- `scripts`: data download and research workflow utilities
+- `tests`: automated tests for core processing and modeling behavior
+
+## Requirements
+
+- Python 3.12
+- [`uv`](https://docs.astral.sh/uv/) for the locked environment (recommended)
+
+Create the environment and run the tests:
+
+```bash
+uv sync --dev
+uv run pytest
+```
+
+Alternatively, install the project with a compatible Python package manager
+using `pyproject.toml`.
+
+## Data
+
+The input files are the CDC/NCHS natality public-use files for 2022–2024. The
+data are intentionally excluded from Git. Download them from the official CDC
+source with:
+
+```bash
+uv run python scripts/download_cdc_natality.py
+```
+
+The download is large. The script validates the archives and records file
+hashes in a local manifest under `data/raw/cdc_natality/`.
+
+Create development-year harmonised extracts with:
+
+```bash
+uv run python -m src.data.harmonise_natality --year 2022 --year 2023
+```
+
+The 2024 final-test year is deliberately gated by the analysis protocol. Review
+the files in `config/` and the command help before running locked or confirmatory
+evaluation commands.
+
+## Example development workflow
+
+After harmonising the development years:
+
+```bash
+uv run python -m src.modeling.fit_preprocessors
+uv run python -m src.modeling.train_logistic_baseline
+uv run python -m src.modeling.train_gradient_boosting
+uv run python -m src.modeling.train_spline_logistic
+```
+
+Use `--help` on an individual module to inspect its paths, limits, and safety
+controls. Generated datasets, reports, and model artifacts remain local and are
+ignored by Git.
+
+## Scope and responsible use
+
+This is research software, not a clinical decision-support system. It has not
+been validated for patient care, and its outputs must not be used to make
+clinical decisions. Users are responsible for following the CDC data terms and
+for evaluating limitations, bias, calibration, and applicability in their own
+setting.
+
+## License and citation
+
+The code is available under the [MIT License](LICENSE). Citation metadata is
+provided in [`CITATION.cff`](CITATION.cff).
+

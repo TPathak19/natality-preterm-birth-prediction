@@ -1,0 +1,53 @@
+field,start,end,length,years,role,timing,primary_predictor,reporting_flag,missing_codes,description,rationale
+DOB_YY,9,12,4,2022-2024,administrative,administrative,no,,blank,Year of birth,Year integrity check
+DOB_MM,13,14,2,2022-2024,administrative,administrative,no,,blank|99,Month of birth,Seasonality and integrity check
+MAGER,75,76,2,2022-2024,predictor,prenatal_baseline,yes,,blank,Maternal age in single years,Established maternal characteristic
+MAGER9,79,79,1,2022-2024,subgroup,prenatal_baseline,no,,blank,Maternal age recode,Prespecified subgroup audit
+RESTATUS,104,104,1,2022-2024,cohort,administrative,no,,blank,Residence status,Restricts main cohort to US residents using codes 1-3; code 4 is a valid foreign-resident category
+MRACE6,107,107,1,2022-2024,predictor_and_subgroup,prenatal_baseline,yes,,blank|9,Maternal race recode,Socially patterned predictor and subgroup; not interpreted biologically
+MHISP_R,115,115,1,2022-2024,predictor_and_subgroup,prenatal_baseline,yes,F_MHISP,blank|9,Maternal Hispanic-origin recode,Socially patterned predictor and subgroup
+F_MHISP,116,116,1,2022-2024,reporting_flag,administrative,no,,blank,Reporting flag for maternal Hispanic origin,Reporting-quality audit
+MRACEHISP,117,117,1,2022-2024,subgroup,prenatal_baseline,no,,blank|8,Maternal race and Hispanic-origin recode,Combined subgroup definition
+DMAR,120,120,1,2022-2024,predictor,prenatal_baseline,yes,,blank|9,Marital status,Social and demographic context
+MEDUC,124,124,1,2022-2024,predictor_and_subgroup,prenatal_baseline,yes,F_MEDUC,blank|9,Maternal education,Socially patterned predictor and subgroup
+F_MEDUC,126,126,1,2022-2024,reporting_flag,administrative,no,,blank,Reporting flag for maternal education,Reporting-quality audit
+LBO_REC,179,179,1,2022-2024,predictor,prenatal_baseline,yes,,blank|9,Live-birth order recode,Parity-related predictor; code 8 means eight or more
+TBO_REC,182,182,1,2022-2024,predictor,prenatal_baseline,no,,blank|9,Total-birth order recode,Alternative parity measure; code 8 means eight or more
+ILP_R,214,216,3,2022-2024,predictor,prenatal_baseline,yes,,blank|999,Interval since last pregnancy recode,Prior-pregnancy spacing
+PRECARE,224,225,2,2022-2024,predictor_and_subgroup,later_pregnancy,yes,,blank|99,Month prenatal care began,Accumulated pregnancy-care information
+PREVIS,238,239,2,2022-2024,predictor_and_subgroup,later_pregnancy,yes,,blank|99,Number of prenatal visits,Accumulated pregnancy-care information
+WIC,251,251,1,2022-2024,predictor_and_subgroup,later_pregnancy,yes,F_WIC,blank|U,WIC receipt during pregnancy,Social and service-use context
+F_WIC,252,252,1,2022-2024,reporting_flag,administrative,no,,blank,Reporting flag for WIC,Reporting-quality audit
+CIG_REC,269,269,1,2022-2024,predictor_and_subgroup,later_pregnancy,yes,F_TOBACO,blank|U,Cigarette-use recode,Pregnancy exposure and subgroup
+F_TOBACO,270,270,1,2022-2024,reporting_flag,administrative,no,,blank,Reporting flag for tobacco use,Reporting-quality audit
+F_M_HT,282,282,1,2022-2024,reporting_flag,administrative,no,,blank,Reporting flag for maternal height and BMI,Reporting-quality audit for BMI
+BMI,283,286,4,2022-2024,predictor,prenatal_baseline,yes,F_M_HT,blank|99.9,Pre-pregnancy body mass index,Continuous maternal characteristic
+BMI_R,287,287,1,2022-2024,subgroup,prenatal_baseline,no,F_M_HT,blank|9,Pre-pregnancy BMI recode,Prespecified subgroup audit
+WTGAIN,304,305,2,2022-2024,predictor,later_pregnancy,yes,F_WTGAIN,blank|99,Gestational weight gain,Accumulated later-pregnancy information
+F_WTGAIN,307,307,1,2022-2024,reporting_flag,administrative,no,,blank,Reporting flag for weight gain,Reporting-quality audit
+RF_PDIAB,313,313,1,2022-2024,predictor,prenatal_baseline,yes,F_RF_PDIAB,blank|U,Pre-pregnancy diabetes,Known before or early in pregnancy
+RF_GDIAB,314,314,1,2022-2024,predictor,later_pregnancy,yes,F_RF_GDIAB,blank|U,Gestational diabetes,Identified during pregnancy
+RF_PHYPE,315,315,1,2022-2024,predictor,prenatal_baseline,yes,F_RF_PHYPER,blank|U,Pre-pregnancy hypertension,Known before or early in pregnancy
+RF_GHYPE,316,316,1,2022-2024,predictor,later_pregnancy,yes,F_RF_GHYPER,blank|U,Gestational hypertension,Identified during pregnancy
+RF_PPTERM,318,318,1,2022-2024,predictor,prenatal_baseline,yes,F_RF_PPB,blank|U,Previous preterm birth,Established obstetric-history factor
+F_RF_PDIAB,319,319,1,2022-2024,reporting_flag,administrative,no,,blank,Reporting flag for pre-pregnancy diabetes,Reporting-quality audit
+F_RF_GDIAB,320,320,1,2022-2024,reporting_flag,administrative,no,,blank,Reporting flag for gestational diabetes,Reporting-quality audit
+F_RF_PHYPER,321,321,1,2022-2024,reporting_flag,administrative,no,,blank,Reporting flag for pre-pregnancy hypertension,Reporting-quality audit
+F_RF_GHYPER,322,322,1,2022-2024,reporting_flag,administrative,no,,blank,Reporting flag for gestational hypertension,Reporting-quality audit
+F_RF_PPB,324,324,1,2022-2024,reporting_flag,administrative,no,,blank,Reporting flag for previous PTB,Reporting-quality audit
+LD_INDL,383,383,1,2022-2024,predictor,retrospective,no,F_LD_INDL,blank|U,Induction of labour,Retrospective comparator only
+F_LD_INDL,389,389,1,2022-2024,reporting_flag,administrative,no,,blank,Reporting flag for induction of labour,Reporting-quality audit
+ME_PRES,401,401,1,2022-2024,predictor,retrospective,no,F_ME_PRES,blank|9,Fetal presentation at delivery,Retrospective comparator only
+F_ME_PRES,404,404,1,2022-2024,reporting_flag,administrative,no,,blank,Reporting flag for fetal presentation,Reporting-quality audit
+RDMETH_REC,407,407,1,2022-2024,predictor,retrospective,no,F_DMETH_REC,blank|9,Delivery-method recode,Retrospective comparator only
+F_DMETH_REC,409,409,1,2022-2024,reporting_flag,administrative,no,,blank,Reporting flag for delivery-method recode,Reporting-quality audit
+PAY_REC,436,436,1,2022-2024,predictor_and_subgroup,retrospective,no,F_PAY_REC,blank|9,Payment-source recode,Social context recorded at delivery
+F_PAY_REC,438,438,1,2022-2024,reporting_flag,administrative,no,,blank,Reporting flag for payment recode,Reporting-quality audit
+APGAR5,444,445,2,2022-2024,prohibited,post_outcome,no,F_APGAR5,blank|99,Five-minute Apgar score,Post-outcome neonatal condition; never a predictor
+F_APGAR5,447,447,1,2022-2024,reporting_flag,administrative,no,,blank,Reporting flag for five-minute Apgar,Reporting-quality audit
+DPLURAL,454,454,1,2022-2024,cohort,administrative,no,,blank|9,Plurality recode,Restricts main cohort to singleton births
+SEX,475,475,1,2022-2024,predictor_and_subgroup,retrospective,no,,blank,Infant sex,Newborn information; retrospective comparator only
+OEGest_Comb,499,500,2,2022-2024,outcome,post_outcome,no,,blank|99,Edited obstetric estimate in weeks,Defines PTB and is prohibited as a predictor
+OEGest_R3,503,503,1,2022-2024,quality_control,post_outcome,no,,blank|3,Obstetric-estimate PTB recode,Cross-check only; prohibited as a predictor
+DBWT,504,507,4,2022-2024,outcome,post_outcome,no,,blank|9999,Edited birthweight in grams,Defines LBW and is prohibited as a predictor
+BWTR12,509,510,2,2022-2024,quality_control,post_outcome,no,,blank|12,Birthweight recode,Cross-check only; prohibited as a predictor

@@ -1,0 +1,379 @@
+{
+  "version": "0.2",
+  "frozen_on": "2026-11-18T07:38:00.828536+00:00",
+  "purpose": "Single locked 2024 evaluation of the complete proposal-aligned PTB and LBW matrix",
+  "development_year": 2022,
+  "selection_and_calibration_year": 2023,
+  "locked_test_year": 2024,
+  "analysis_matrix_sha256": "c2d313bbf5197e1615b5e0addef8d64e2a4f563414d73f1aecf54caf3710c370",
+  "feature_config_sha256": "cb0672473aa49379101fcf288fb2035bb1a8d70135f1b59be53c9c637edca8bd",
+  "analyses": [
+    {
+      "analysis_id": "ptb_prenatal",
+      "outcome": "ptb",
+      "cohort_filter": "ptb is not null",
+      "feature_set": "prenatal_baseline",
+      "role": "primary leakage-safe PTB analysis",
+      "primary_model_id": "ptb_prenatal__histogram_gradient_boosting",
+      "reference_probability": 0.08669234873684409,
+      "threshold": {
+        "derivation": "Higher empirical 90th percentile of final calibrated 2023 primary-model probabilities",
+        "fixed_probability": 0.1361098158732595,
+        "development_check": {
+          "threshold": 0.1361098158732595,
+          "n": 3480382,
+          "true_positive": 76363,
+          "false_positive": 271676,
+          "true_negative": 2905705,
+          "false_negative": 226638,
+          "selection_rate": 0.10000022985982573,
+          "sensitivity": 0.2520222705535625,
+          "false_negative_rate": 0.7479777294464375,
+          "specificity": 0.9144968765155957,
+          "positive_predictive_value": 0.21940931907056394,
+          "negative_predictive_value": 0.9276458548760464,
+          "f1_score": 0.23458773654460555
+        }
+      },
+      "models": [
+        {
+          "model_id": "ptb_prenatal__logistic_l2",
+          "model_family": "logistic_l2",
+          "artifact": "artifacts/models/ptb_prenatal_logistic/model_bundle.joblib",
+          "sha256": "ee8f180e3bd5a0816b9366f9dd26db0a791691a4057d62c763b4a3e1b4e7a327"
+        },
+        {
+          "model_id": "ptb_prenatal__spline_logistic_sensitivity",
+          "model_family": "spline_logistic_sensitivity",
+          "artifact": "artifacts/models/ptb_prenatal_spline_logistic/model_bundle.joblib",
+          "sha256": "8347e42d4c56c9871a3b4dc3336bd7b117558e56f91c582dcfc1cb35479a0963"
+        },
+        {
+          "model_id": "ptb_prenatal__histogram_gradient_boosting",
+          "model_family": "histogram_gradient_boosting",
+          "artifact": "artifacts/models/ptb_prenatal_gradient_boosting/model_bundle.joblib",
+          "sha256": "c518fdb54fd3f08c90cb3bbfec09f82923d155784842be270241ad811b5f080e"
+        },
+        {
+          "model_id": "ptb_prenatal__explainable_boosting_machine",
+          "model_family": "explainable_boosting_machine",
+          "artifact": "artifacts/models/ptb_prenatal/explainable_boosting_machine/model_bundle.joblib",
+          "sha256": "7ab75899147429e64e99e0950e352ffd11f12a2e2fd0ea85ae1a207504248977"
+        }
+      ]
+    },
+    {
+      "analysis_id": "ptb_extended",
+      "outcome": "ptb",
+      "cohort_filter": "ptb is not null",
+      "feature_set": "extended_pregnancy",
+      "role": "later-pregnancy PTB comparison",
+      "primary_model_id": "ptb_extended__histogram_gradient_boosting",
+      "reference_probability": 0.08669234873684409,
+      "threshold": {
+        "derivation": "Higher empirical 90th percentile of final calibrated 2023 primary-model probabilities",
+        "fixed_probability": 0.17180520411131628,
+        "development_check": {
+          "threshold": 0.17180520411131628,
+          "n": 3480382,
+          "true_positive": 86783,
+          "false_positive": 261256,
+          "true_negative": 2916125,
+          "false_negative": 216218,
+          "selection_rate": 0.10000022985982573,
+          "sensitivity": 0.2864115960013333,
+          "false_negative_rate": 0.7135884039986666,
+          "specificity": 0.9177763069647612,
+          "positive_predictive_value": 0.24934849255399538,
+          "negative_predictive_value": 0.9309724382036066,
+          "f1_score": 0.26659805849102974
+        }
+      },
+      "models": [
+        {
+          "model_id": "ptb_extended__logistic_l2",
+          "model_family": "logistic_l2",
+          "artifact": "artifacts/models/ptb_extended/logistic_l2/model_bundle.joblib",
+          "sha256": "2a5b6157d44dbd009568a773cbe030ad410e2b4bd7364a12ae298022ffafb8e6"
+        },
+        {
+          "model_id": "ptb_extended__histogram_gradient_boosting",
+          "model_family": "histogram_gradient_boosting",
+          "artifact": "artifacts/models/ptb_extended/histogram_gradient_boosting/model_bundle.joblib",
+          "sha256": "3ed0ee08284692d9b21505e6fac02964246a658d80383a4fed5c0dec157a9937"
+        },
+        {
+          "model_id": "ptb_extended__explainable_boosting_machine",
+          "model_family": "explainable_boosting_machine",
+          "artifact": "artifacts/models/ptb_extended/explainable_boosting_machine/model_bundle.joblib",
+          "sha256": "04fa6ab7912e33f17fdd4cd3f3ed3b46ff41c3979569c93b70137fd22ad11ff6"
+        }
+      ]
+    },
+    {
+      "analysis_id": "ptb_retrospective",
+      "outcome": "ptb",
+      "cohort_filter": "ptb is not null",
+      "feature_set": "retrospective_benchmark",
+      "role": "retrospective PTB benchmark; not an antenatal model",
+      "primary_model_id": "ptb_retrospective__histogram_gradient_boosting",
+      "reference_probability": 0.08669234873684409,
+      "threshold": {
+        "derivation": "Higher empirical 90th percentile of final calibrated 2023 primary-model probabilities",
+        "fixed_probability": 0.21315263657021685,
+        "development_check": {
+          "threshold": 0.21315263657021685,
+          "n": 3480382,
+          "true_positive": 127567,
+          "false_positive": 220472,
+          "true_negative": 2956909,
+          "false_negative": 175434,
+          "selection_rate": 0.10000022985982573,
+          "sensitivity": 0.42101181184220515,
+          "false_negative_rate": 0.5789881881577948,
+          "specificity": 0.9306120355097485,
+          "positive_predictive_value": 0.36653076235709214,
+          "negative_predictive_value": 0.9439927236576582,
+          "f1_score": 0.39188682723027773
+        }
+      },
+      "models": [
+        {
+          "model_id": "ptb_retrospective__logistic_l2",
+          "model_family": "logistic_l2",
+          "artifact": "artifacts/models/ptb_retrospective/logistic_l2/model_bundle.joblib",
+          "sha256": "c8903ccea3bb1d4478ad7c108e72066f6165ed5f44e5cfc48e41bffc73b4157c"
+        },
+        {
+          "model_id": "ptb_retrospective__histogram_gradient_boosting",
+          "model_family": "histogram_gradient_boosting",
+          "artifact": "artifacts/models/ptb_retrospective/histogram_gradient_boosting/model_bundle.joblib",
+          "sha256": "e42f99c77a79477c59ba8ccd502ac7c3ac799d4b3512980f405049c7de864a94"
+        },
+        {
+          "model_id": "ptb_retrospective__explainable_boosting_machine",
+          "model_family": "explainable_boosting_machine",
+          "artifact": "artifacts/models/ptb_retrospective/explainable_boosting_machine/model_bundle.joblib",
+          "sha256": "40a151a02b6b7a7132c3e9167ad2e0f09798c40362731f12ab707f6a1c6203a9"
+        }
+      ]
+    },
+    {
+      "analysis_id": "lbw_prenatal",
+      "outcome": "lbw",
+      "cohort_filter": "lbw is not null",
+      "feature_set": "prenatal_baseline",
+      "role": "primary secondary-outcome LBW analysis",
+      "primary_model_id": "lbw_prenatal__histogram_gradient_boosting",
+      "reference_probability": 0.07011507277456627,
+      "threshold": {
+        "derivation": "Higher empirical 90th percentile of final calibrated 2023 primary-model probabilities",
+        "fixed_probability": 0.1141397466239194,
+        "development_check": {
+          "threshold": 0.1141397466239194,
+          "n": 3480316,
+          "true_positive": 56646,
+          "false_positive": 291386,
+          "true_negative": 2945154,
+          "false_negative": 187130,
+          "selection_rate": 0.10000011493209238,
+          "sensitivity": 0.2323690601207666,
+          "false_negative_rate": 0.7676309398792334,
+          "specificity": 0.9099699061343286,
+          "positive_predictive_value": 0.1627608955498345,
+          "negative_predictive_value": 0.9402576522435386,
+          "f1_score": 0.19143370822969613
+        }
+      },
+      "models": [
+        {
+          "model_id": "lbw_prenatal__logistic_l2",
+          "model_family": "logistic_l2",
+          "artifact": "artifacts/models/lbw_prenatal/logistic_l2/model_bundle.joblib",
+          "sha256": "dbd417a555e67d989868476a85c909498e03f910d82735c85f86de4646ef0106"
+        },
+        {
+          "model_id": "lbw_prenatal__histogram_gradient_boosting",
+          "model_family": "histogram_gradient_boosting",
+          "artifact": "artifacts/models/lbw_prenatal/histogram_gradient_boosting/model_bundle.joblib",
+          "sha256": "b291032a943dee39d022a71f44dc8ce6dd8b7098bd9002ea139203becb38e00a"
+        },
+        {
+          "model_id": "lbw_prenatal__explainable_boosting_machine",
+          "model_family": "explainable_boosting_machine",
+          "artifact": "artifacts/models/lbw_prenatal/explainable_boosting_machine/model_bundle.joblib",
+          "sha256": "a72506a9d4c97339319b5e9978eae4bb5925c0c138dabec104bafe4e8ac236a4"
+        }
+      ]
+    },
+    {
+      "analysis_id": "lbw_extended",
+      "outcome": "lbw",
+      "cohort_filter": "lbw is not null",
+      "feature_set": "extended_pregnancy",
+      "role": "later-pregnancy LBW comparison",
+      "primary_model_id": "lbw_extended__histogram_gradient_boosting",
+      "reference_probability": 0.07011507277456627,
+      "threshold": {
+        "derivation": "Higher empirical 90th percentile of final calibrated 2023 primary-model probabilities",
+        "fixed_probability": 0.13891716127830658,
+        "development_check": {
+          "threshold": 0.13891716127830658,
+          "n": 3480316,
+          "true_positive": 67064,
+          "false_positive": 280968,
+          "true_negative": 2955572,
+          "false_negative": 176712,
+          "selection_rate": 0.10000011493209238,
+          "sensitivity": 0.27510501443948543,
+          "false_negative_rate": 0.7248949855605146,
+          "specificity": 0.9131887756678428,
+          "positive_predictive_value": 0.19269492460463405,
+          "negative_predictive_value": 0.9435836597192336,
+          "f1_score": 0.2266410727803612
+        }
+      },
+      "models": [
+        {
+          "model_id": "lbw_extended__logistic_l2",
+          "model_family": "logistic_l2",
+          "artifact": "artifacts/models/lbw_extended/logistic_l2/model_bundle.joblib",
+          "sha256": "92cde7fd562fadd5a86e67e4ec92fa7b9de68a22e3a70aeb2085838672333f1d"
+        },
+        {
+          "model_id": "lbw_extended__histogram_gradient_boosting",
+          "model_family": "histogram_gradient_boosting",
+          "artifact": "artifacts/models/lbw_extended/histogram_gradient_boosting/model_bundle.joblib",
+          "sha256": "4a453f2295a5ebf43b482b83bf56461088baba5fe5582bcc00ecf98f8ed5e61c"
+        },
+        {
+          "model_id": "lbw_extended__explainable_boosting_machine",
+          "model_family": "explainable_boosting_machine",
+          "artifact": "artifacts/models/lbw_extended/explainable_boosting_machine/model_bundle.joblib",
+          "sha256": "d146f8342c884824479d78034daa072a1bb0d79dfac3050ac7a653913afb3044"
+        }
+      ]
+    },
+    {
+      "analysis_id": "lbw_retrospective",
+      "outcome": "lbw",
+      "cohort_filter": "lbw is not null",
+      "feature_set": "retrospective_benchmark",
+      "role": "retrospective LBW benchmark; not an antenatal model",
+      "primary_model_id": "lbw_retrospective__histogram_gradient_boosting",
+      "reference_probability": 0.07011507277456627,
+      "threshold": {
+        "derivation": "Higher empirical 90th percentile of final calibrated 2023 primary-model probabilities",
+        "fixed_probability": 0.15970355672605877,
+        "development_check": {
+          "threshold": 0.15970355672605877,
+          "n": 3480316,
+          "true_positive": 102409,
+          "false_positive": 245623,
+          "true_negative": 2990917,
+          "false_negative": 141367,
+          "selection_rate": 0.10000011493209238,
+          "sensitivity": 0.42009467708059856,
+          "false_negative_rate": 0.5799053229194014,
+          "specificity": 0.9241093884209681,
+          "positive_predictive_value": 0.29425167800662005,
+          "negative_predictive_value": 0.9548677578406045,
+          "f1_score": 0.3460885963015032
+        }
+      },
+      "models": [
+        {
+          "model_id": "lbw_retrospective__logistic_l2",
+          "model_family": "logistic_l2",
+          "artifact": "artifacts/models/lbw_retrospective/logistic_l2/model_bundle.joblib",
+          "sha256": "ade44a3c94aac44a99651bafc4159aa13c7acbebf14ce91392f8930836e7a5d0"
+        },
+        {
+          "model_id": "lbw_retrospective__histogram_gradient_boosting",
+          "model_family": "histogram_gradient_boosting",
+          "artifact": "artifacts/models/lbw_retrospective/histogram_gradient_boosting/model_bundle.joblib",
+          "sha256": "e54a71eaadba52e89410c1a0684c2dbfdf9631b73c7a95bf53d0c5c2e8feb9b4"
+        },
+        {
+          "model_id": "lbw_retrospective__explainable_boosting_machine",
+          "model_family": "explainable_boosting_machine",
+          "artifact": "artifacts/models/lbw_retrospective/explainable_boosting_machine/model_bundle.joblib",
+          "sha256": "1631d1397e8ad388edb00cadfcb5ba69634703df15a3444f3008bba982a27656"
+        }
+      ]
+    },
+    {
+      "analysis_id": "lbw_term_prenatal_sensitivity",
+      "outcome": "lbw",
+      "cohort_filter": "lbw is not null and gestational_age_weeks >= 37",
+      "feature_set": "prenatal_baseline",
+      "role": "term-birth sensitivity for growth-related LBW",
+      "primary_model_id": "lbw_term_prenatal_sensitivity__histogram_gradient_boosting",
+      "reference_probability": 0.027819530071375585,
+      "threshold": {
+        "derivation": "Higher empirical 90th percentile of final calibrated 2023 primary-model probabilities",
+        "fixed_probability": 0.04456265789819453,
+        "development_check": {
+          "threshold": 0.04456265789819453,
+          "n": 3176634,
+          "true_positive": 18791,
+          "false_positive": 299382,
+          "true_negative": 2789020,
+          "false_negative": 69441,
+          "selection_rate": 0.10016042137684102,
+          "sensitivity": 0.21297261764439207,
+          "false_negative_rate": 0.787027382355608,
+          "specificity": 0.9030624899219726,
+          "positive_predictive_value": 0.05905906535123973,
+          "negative_predictive_value": 0.9757068576412272,
+          "f1_score": 0.09247425597618139
+        }
+      },
+      "models": [
+        {
+          "model_id": "lbw_term_prenatal_sensitivity__logistic_l2",
+          "model_family": "logistic_l2",
+          "artifact": "artifacts/models/lbw_term_prenatal_sensitivity/logistic_l2/model_bundle.joblib",
+          "sha256": "6b1715b4c0e8e762a2485609ce4147485df82c8b5a27484e1f2747d8bb8658e5"
+        },
+        {
+          "model_id": "lbw_term_prenatal_sensitivity__histogram_gradient_boosting",
+          "model_family": "histogram_gradient_boosting",
+          "artifact": "artifacts/models/lbw_term_prenatal_sensitivity/histogram_gradient_boosting/model_bundle.joblib",
+          "sha256": "5878735a8bf89bef93c509ae5b3aa54f9d5cc42e41c52e588b3be39b9cae4e14"
+        }
+      ]
+    }
+  ],
+  "confidence_intervals": {
+    "level": 0.95,
+    "auroc": "DeLong large-sample interval",
+    "brier_score": "Normal interval from observation-level squared-error influence values",
+    "paired_brier_difference": "Normal interval from paired observation-level loss differences",
+    "other_metrics": "Point estimates; no inferential claim"
+  },
+  "subgroup_reporting": {
+    "variables": [
+      "maternal_age_group",
+      "maternal_race_ethnicity",
+      "maternal_education",
+      "bmi_group",
+      "smoked_during_pregnancy",
+      "wic",
+      "payment_source"
+    ],
+    "minimum_n": 1000,
+    "minimum_events": 100,
+    "minimum_non_events": 100,
+    "below_rule": "Suppress performance estimates and report counts only",
+    "primary_models_only": true,
+    "interpretation": "Descriptive equity audit; no causal interpretation or unadjusted ranking of groups"
+  },
+  "locked_rules": [
+    "Harmonise and load 2024 once only after every hash and schema check passes.",
+    "Do not refit preprocessing, models, calibration or thresholds on 2024.",
+    "Report all frozen analyses and models regardless of 2024 performance.",
+    "Label retrospective benchmarks as non-antenatal and term-LBW as sensitivity analysis.",
+    "Any later model development is post hoc and must not replace locked results."
+  ]
+}

@@ -1,0 +1,41 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+
+# Research data and generated artifacts
+data/
+artifacts/
+reports/
+outputs/
+output/
+tmp/
+*.joblib
+*.pkl
+*.pt
+*.pth
+
+# Generated documents and tables
+*.pdf
+*.xlsx
+*.xls
+*.aux
+*.bbl
+*.blg
+*.log
+*.toc
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+

@@ -1,0 +1,122 @@
+{
+  "comparator": {
+    "artifact_path": "artifacts/models/ptb_prenatal_gradient_boosting/model_bundle.joblib",
+    "artifact_sha256": "c518fdb54fd3f08c90cb3bbfec09f82923d155784842be270241ad811b5f080e",
+    "model_id": "ptb_prenatal__histogram_gradient_boosting"
+  },
+  "development_specification_closed": true,
+  "evaluation": {
+    "command": "python -m src.modeling.run_ft_transformer_exploratory_2024",
+    "command_sha256": "e76fca2cb60aee5a2b16f27c7fe820869e0872d29f5af2c864978a6a1010680a",
+    "output_directory": "reports/deep_learning_extension/exploratory_2024",
+    "practical_added_value": {
+      "maximum_brier_deterioration": 0.0002,
+      "minimum_auroc_improvement_over_hgb": 0.005,
+      "minimum_average_precision_improvement_over_hgb": 0.005
+    },
+    "reporting_status": "post_hoc_exploratory",
+    "single_execution": true,
+    "year": 2024
+  },
+  "expected_2024": {
+    "path": "data/interim/natality_harmonised/natality_2024_harmonised.parquet",
+    "ptb_eligible_records": 3512780,
+    "ptb_events": 307612,
+    "sha256": "5ebbb59f630443e8225365a488fd0560ea07ba4d61b369ffc9881c8566f3e3c5",
+    "source": "Copied from the completed confirmatory audit; the 2024 parquet was not opened during this freeze block."
+  },
+  "frozen_at_utc": "2026-11-25T19:07:51.712794+00:00",
+  "frozen_files": [
+    {
+      "path": "config/deep_learning_extension_protocol.json",
+      "role": "extension protocol",
+      "sha256": "4c9f76833c68f82c6018f4ec694cf6a431a6e5007b13cd581cb2754f7220c18a"
+    },
+    {
+      "path": "config/deep_learning_seed_stability.json",
+      "role": "seed-stability specification",
+      "sha256": "4dd579de9a30bd940b944fae19a13e858014230bed90c273a9080633d2c8a706"
+    },
+    {
+      "path": "config/model_feature_sets.json",
+      "role": "feature specification",
+      "sha256": "cb0672473aa49379101fcf288fb2035bb1a8d70135f1b59be53c9c637edca8bd"
+    },
+    {
+      "path": "artifacts/deep_learning_extension/gate2/candidate_C.pt",
+      "role": "selected checkpoint",
+      "sha256": "9b1f55d5aa3ebb0dfa3cf4c4f881db715a87c32d291da5f87e3f686e7759081d"
+    },
+    {
+      "path": "artifacts/deep_learning_extension/gate2/preprocessor.joblib",
+      "role": "2022-fitted preprocessor",
+      "sha256": "2e6ce563e78de9002abec46765cfa53407d4a9f1043fb24eec16290958edc784"
+    },
+    {
+      "path": "artifacts/deep_learning_extension/gate2/selected_model_decision.json",
+      "role": "selection, calibration and threshold decision",
+      "sha256": "888e9cf3949777027eb6f705857d94726a132c29cc3413005b14696ac1e38a8b"
+    },
+    {
+      "path": "reports/deep_learning_extension/gate2/gate2_candidate_screening.json",
+      "role": "candidate-screening evidence",
+      "sha256": "c595c3a00a65dff53ee34b78993e14bd978348a78a4f905cf94023e59dd97943"
+    },
+    {
+      "path": "reports/deep_learning_extension/seed_stability/seed_stability.json",
+      "role": "seed-stability evidence",
+      "sha256": "430d61fb06869d69bbcc545482eedc4283626044d3e2870df6f0414a9a953c0a"
+    },
+    {
+      "path": "src/modeling/ft_transformer.py",
+      "role": "model implementation",
+      "sha256": "6613e290d63f818c700da1574ff6185afecf08a30017c7c2eb65d4b06517efce"
+    },
+    {
+      "path": "src/modeling/run_ft_transformer_exploratory_2024.py",
+      "role": "evaluation command",
+      "sha256": "e76fca2cb60aee5a2b16f27c7fe820869e0872d29f5af2c864978a6a1010680a"
+    },
+    {
+      "path": "src/modeling/metrics.py",
+      "role": "evaluation metrics",
+      "sha256": "765269cd28975b00d01cace583901aeabfc2808e3f6e92177432e2f64341fe5c"
+    },
+    {
+      "path": "artifacts/models/ptb_prenatal_gradient_boosting/model_bundle.joblib",
+      "role": "frozen HGB comparator",
+      "sha256": "c518fdb54fd3f08c90cb3bbfec09f82923d155784842be270241ad811b5f080e"
+    }
+  ],
+  "known_context": "The confirmatory 2024 results were known before this extension began; this run cannot be described as locked confirmatory validation.",
+  "model": {
+    "analysis_id": "ptb_prenatal_ft_transformer",
+    "batch_size": 4096,
+    "calibration": {
+      "fitted_on_year": 2023,
+      "intercept": -0.01469181374611054,
+      "retained": true,
+      "slope": 0.9834259008042605
+    },
+    "candidate_id": "C",
+    "checkpoint_path": "artifacts/deep_learning_extension/gate2/candidate_C.pt",
+    "checkpoint_sha256": "9b1f55d5aa3ebb0dfa3cf4c4f881db715a87c32d291da5f87e3f686e7759081d",
+    "feature_config_path": "config/model_feature_sets.json",
+    "preprocessor_path": "artifacts/deep_learning_extension/gate2/preprocessor.joblib",
+    "primary_seed": 20261125,
+    "threshold": 0.13800747521265339,
+    "threshold_rule": "higher empirical 90th percentile of final calibrated 2023 probability"
+  },
+  "prohibited_after_freeze": [
+    "model refitting",
+    "architecture changes",
+    "preprocessing changes",
+    "calibration changes",
+    "threshold changes",
+    "candidate substitution",
+    "repeated 2024 execution"
+  ],
+  "reporting_status": "post_hoc_exploratory",
+  "status": "EXTENSION_FROZEN_AWAITING_EXPLORATORY_2024",
+  "version": "1.0"
+}

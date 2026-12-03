@@ -1,0 +1,143 @@
+{
+  "version": "0.2",
+  "frozen_before_2024": true,
+  "created_on": "2026-11-18",
+  "amendments": [
+    {
+      "version": "0.2",
+      "date": "2026-11-18",
+      "change": "Increased the HGB maximum iteration ceiling from 800 to 1600 after the selected retrospective LBW candidate reached 800 while its internal 2022 validation loss was still improving. All other selected HGB candidates had already stopped below 800 and were not refitted. No 2024 data were available."
+    }
+  ],
+  "development_year": 2022,
+  "selection_and_calibration_year": 2023,
+  "locked_test_year": 2024,
+  "cohort_base": "US-resident singleton births",
+  "analyses": [
+    {
+      "analysis_id": "ptb_prenatal",
+      "outcome": "ptb",
+      "cohort_filter": "ptb is not null",
+      "feature_set": "prenatal_baseline",
+      "role": "primary leakage-safe PTB analysis",
+      "model_families": [
+        "logistic_l2",
+        "spline_logistic_sensitivity",
+        "histogram_gradient_boosting",
+        "explainable_boosting_machine"
+      ],
+      "existing_artifacts": [
+        "artifacts/models/ptb_prenatal_logistic/model_bundle.joblib",
+        "artifacts/models/ptb_prenatal_spline_logistic/model_bundle.joblib",
+        "artifacts/models/ptb_prenatal_gradient_boosting/model_bundle.joblib"
+      ]
+    },
+    {
+      "analysis_id": "ptb_extended",
+      "outcome": "ptb",
+      "cohort_filter": "ptb is not null",
+      "feature_set": "extended_pregnancy",
+      "role": "later-pregnancy PTB comparison",
+      "model_families": [
+        "logistic_l2",
+        "histogram_gradient_boosting",
+        "explainable_boosting_machine"
+      ]
+    },
+    {
+      "analysis_id": "ptb_retrospective",
+      "outcome": "ptb",
+      "cohort_filter": "ptb is not null",
+      "feature_set": "retrospective_benchmark",
+      "role": "retrospective PTB benchmark; not an antenatal model",
+      "model_families": [
+        "logistic_l2",
+        "histogram_gradient_boosting",
+        "explainable_boosting_machine"
+      ]
+    },
+    {
+      "analysis_id": "lbw_prenatal",
+      "outcome": "lbw",
+      "cohort_filter": "lbw is not null",
+      "feature_set": "prenatal_baseline",
+      "role": "primary secondary-outcome LBW analysis",
+      "model_families": [
+        "logistic_l2",
+        "histogram_gradient_boosting",
+        "explainable_boosting_machine"
+      ]
+    },
+    {
+      "analysis_id": "lbw_extended",
+      "outcome": "lbw",
+      "cohort_filter": "lbw is not null",
+      "feature_set": "extended_pregnancy",
+      "role": "later-pregnancy LBW comparison",
+      "model_families": [
+        "logistic_l2",
+        "histogram_gradient_boosting",
+        "explainable_boosting_machine"
+      ]
+    },
+    {
+      "analysis_id": "lbw_retrospective",
+      "outcome": "lbw",
+      "cohort_filter": "lbw is not null",
+      "feature_set": "retrospective_benchmark",
+      "role": "retrospective LBW benchmark; not an antenatal model",
+      "model_families": [
+        "logistic_l2",
+        "histogram_gradient_boosting",
+        "explainable_boosting_machine"
+      ]
+    },
+    {
+      "analysis_id": "lbw_term_prenatal_sensitivity",
+      "outcome": "lbw",
+      "cohort_filter": "lbw is not null and gestational_age_weeks >= 37",
+      "feature_set": "prenatal_baseline",
+      "role": "term-birth sensitivity for growth-related LBW",
+      "model_families": [
+        "logistic_l2",
+        "histogram_gradient_boosting"
+      ]
+    }
+  ],
+  "model_specifications": {
+    "logistic_l2": {
+      "regularisation_grid_C": [
+        0.001,
+        0.01,
+        0.1,
+        1.0
+      ],
+      "selection_metric": "2023 Brier score among converged candidates"
+    },
+    "histogram_gradient_boosting": {
+      "max_iter": 1600,
+      "candidate_grid": [
+        {"learning_rate": 0.05, "max_leaf_nodes": 15},
+        {"learning_rate": 0.05, "max_leaf_nodes": 31},
+        {"learning_rate": 0.10, "max_leaf_nodes": 15},
+        {"learning_rate": 0.10, "max_leaf_nodes": 31}
+      ],
+      "min_samples_leaf": 500,
+      "l2_regularization": 1.0,
+      "selection_metric": "2023 Brier score"
+    },
+    "explainable_boosting_machine": {
+      "candidate_count": 1,
+      "interactions": 0,
+      "max_bins": 256,
+      "outer_bags": 4,
+      "learning_rate": 0.03,
+      "max_rounds": 5000,
+      "early_stopping_rounds": 50,
+      "min_samples_leaf": 500,
+      "rationale": "Prespecified main-effects glassbox model prioritising interpretable feature functions and computational feasibility"
+    }
+  },
+  "calibration_rule": "Fit logistic intercept-and-slope recalibration on 2023 and apply only if Brier improves without worse log loss",
+  "locked_year_rule": "No analysis in this matrix may access 2024 until every required artifact and evaluation rule is frozen"
+}

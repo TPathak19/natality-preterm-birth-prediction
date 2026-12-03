@@ -1,0 +1,103 @@
+{
+  "version": "0.2",
+  "created_on": "2026-11-13",
+  "primary_outcome": "ptb",
+  "development_year": 2022,
+  "selection_and_calibration_year": 2023,
+  "locked_test_year": 2024,
+  "eligibility": {
+    "cohort": "US-resident singleton births",
+    "primary_outcome_required": true
+  },
+  "feature_sets": {
+    "prenatal_baseline": {
+      "numeric": [
+        "maternal_age",
+        "prepregnancy_bmi",
+        "interpregnancy_interval_months"
+      ],
+      "categorical": [
+        "maternal_education",
+        "live_birth_order",
+        "interpregnancy_interval_status"
+      ],
+      "binary": [
+        "prepregnancy_diabetes",
+        "prepregnancy_hypertension",
+        "previous_preterm_birth"
+      ]
+    },
+    "extended_pregnancy_additions": {
+      "numeric": [],
+      "categorical": [
+        "prenatal_care_start_month"
+      ],
+      "binary": [
+        "smoked_during_pregnancy",
+        "gestational_diabetes",
+        "gestational_hypertension"
+      ]
+    },
+    "retrospective_additions": {
+      "numeric": [
+        "prenatal_visits",
+        "gestational_weight_gain_lb"
+      ],
+      "categorical": [
+        "fetal_presentation",
+        "delivery_method"
+      ],
+      "binary": [
+        "weight_gain_capped",
+        "induction_of_labor"
+      ]
+    }
+  },
+  "subgroup_only": [
+    "maternal_age_group",
+    "maternal_race_ethnicity",
+    "maternal_education",
+    "bmi_group",
+    "smoked_during_pregnancy",
+    "wic",
+    "payment_source"
+  ],
+  "sensitivity_predictors": {
+    "social_context": [
+      "maternal_race_ethnicity",
+      "marital_status",
+      "wic"
+    ],
+    "alternative_parity": [
+      "total_birth_order"
+    ]
+  },
+  "never_predictors": [
+    "source_row_number",
+    "birth_year",
+    "birth_month",
+    "resident_status",
+    "gestational_age_weeks",
+    "ptb",
+    "birthweight_g",
+    "lbw"
+  ],
+  "qa_only_patterns": [
+    "*_reporting",
+    "interpregnancy_interval_code"
+  ],
+  "preprocessing": {
+    "fit_on": "2022 only",
+    "numeric_missing": "2022 median plus a missingness indicator",
+    "interpregnancy_interval": "Set structural no-previous-pregnancy values to zero; median-impute genuinely unknown values; retain interval status as a categorical predictor",
+    "categorical_missing": "Explicit <Missing> level",
+    "binary_missing": "Explicit <Missing> level",
+    "categorical_encoding": "One-hot encoding fitted on 2022 with unknown 2023 levels ignored",
+    "logistic_numeric_scaling": "Standardisation fitted on 2022",
+    "tree_numeric_scaling": "None",
+    "outlier_policy": "No data-driven trimming; retain CDC-edited valid ranges",
+    "reporting_flags_as_predictors": false,
+    "continuous_shape_sensitivity": "A later sensitivity analysis may compare linear maternal-age and BMI terms with spline terms; the primary baseline remains linear and standardised"
+  }
+}
+

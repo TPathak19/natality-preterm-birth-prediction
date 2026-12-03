@@ -1,0 +1,11 @@
+{
+  "version": "1.0",
+  "created_on": "2026-11-25",
+  "candidate_id": "C",
+  "seeds": [20261126, 20261127],
+  "fixed_epochs": 4,
+  "selection_year": 2023,
+  "maximum_absolute_auroc_difference_from_primary": 0.005,
+  "maximum_absolute_brier_difference_from_primary": 0.0002,
+  "reads_2024": false
+}

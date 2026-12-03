@@ -1,0 +1,59 @@
+{
+  "version": "1.0",
+  "protocol_date": "2026-11-25",
+  "status": "development_protocol_frozen",
+  "reporting_status": "post_hoc_exploratory",
+  "mandatory_analysis": {
+    "analysis_id": "ptb_prenatal_ft_transformer",
+    "outcome": "ptb",
+    "feature_set": "prenatal_baseline",
+    "development_year": 2022,
+    "selection_calibration_year": 2023,
+    "exploratory_evaluation_year": 2024
+  },
+  "conditional_analysis": {
+    "analysis_id": "lbw_prenatal_ft_transformer",
+    "enabled_only_after_ptb_gate": true,
+    "architecture_search_permitted": false
+  },
+  "artifact_root": "artifacts/deep_learning_extension",
+  "report_root": "reports/deep_learning_extension",
+  "gate_1": {
+    "data_year": 2022,
+    "sample_rule": "source_row_number modulo 14 equals 0",
+    "maximum_epochs": 3,
+    "candidate": "A",
+    "reads_2023": false,
+    "reads_2024": false
+  },
+  "candidates": {
+    "A": {"d_token": 32, "n_blocks": 2, "n_heads": 4, "dropout": 0.1, "learning_rate": 0.001},
+    "B": {"d_token": 32, "n_blocks": 2, "n_heads": 4, "dropout": 0.2, "learning_rate": 0.0003},
+    "C": {"d_token": 64, "n_blocks": 2, "n_heads": 4, "dropout": 0.1, "learning_rate": 0.0003}
+  },
+  "common_training": {
+    "optimizer": "AdamW",
+    "loss": "unweighted_binary_cross_entropy_with_logits",
+    "batch_size": 4096,
+    "maximum_epochs": 30,
+    "early_stopping_patience": 4,
+    "screening_seed": 20261125,
+    "class_weighting": false,
+    "oversampling": false
+  },
+  "calibration_rule": "retain 2023 logistic intercept-slope recalibration only if Brier score improves and log loss does not worsen",
+  "threshold_rule": "higher empirical 90th percentile of final calibrated 2023 probability",
+  "practical_added_value": {
+    "minimum_auroc_improvement_over_hgb": 0.005,
+    "minimum_average_precision_improvement_over_hgb": 0.005,
+    "maximum_brier_deterioration": 0.0002
+  },
+  "prohibited": [
+    "modification of confirmatory artifacts",
+    "2024 access before extension freeze",
+    "BERT or language models",
+    "SMOTE or oversampling",
+    "outcome-driven feature selection",
+    "cloud processing of record-level data"
+  ]
+}

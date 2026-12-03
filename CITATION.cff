@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "Natality preterm birth prediction"
+type: software
+authors:
+  - family-names: Pathak
+    given-names: Tejas
+repository-code: "https://github.com/TPathak19/natality-preterm-birth-prediction"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-04
+
