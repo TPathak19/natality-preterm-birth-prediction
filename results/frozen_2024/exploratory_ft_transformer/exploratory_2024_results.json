@@ -1,0 +1,210 @@
+{
+  "completed_at_utc": "2026-11-25T19:10:42.228556+00:00",
+  "data_sha256": "5ebbb59f630443e8225365a488fd0560ea07ba4d61b369ffc9881c8566f3e3c5",
+  "data_year": 2024,
+  "evaluation_command_sha256": "e76fca2cb60aee5a2b16f27c7fe820869e0872d29f5af2c864978a6a1010680a",
+  "events": 307612,
+  "freeze_sha256": "278e64c46378989a39a53a1f9183a6f8459017e61a5de33025b9ac8f2e8c4920",
+  "frozen_hgb_comparator": {
+    "auroc_interval": {
+      "estimate": 0.6485105987444092,
+      "level": 0.95,
+      "lower": 0.6474523069527158,
+      "standard_error": 0.0005399547134748424,
+      "upper": 0.6495688905361026
+    },
+    "brier_interval": {
+      "estimate": 0.0769032983083014,
+      "level": 0.95,
+      "lower": 0.07667111631459539,
+      "standard_error": 0.0001184623776443955,
+      "upper": 0.0771354803020074
+    },
+    "metrics": {
+      "auroc": 0.6485105987444091,
+      "average_precision": 0.18034436208891091,
+      "brier_score": 0.0769032983083014,
+      "calibration_intercept": -0.008563294269226727,
+      "calibration_slope": 0.9953070218661507,
+      "events": 307612,
+      "log_loss": 0.2826469163064371,
+      "mean_predicted_risk": 0.08742545099484536,
+      "n": 3512780,
+      "pr_auc": 0.18034436208891091,
+      "pr_auc_trapezoidal": 0.18034282625711065,
+      "prevalence": 0.0875693894863897
+    }
+  },
+  "ft_transformer": {
+    "auroc_interval": {
+      "estimate": 0.6472897144705715,
+      "level": 0.95,
+      "lower": 0.6462311188160568,
+      "standard_error": 0.000540109748375358,
+      "upper": 0.6483483101250862
+    },
+    "brier_interval": {
+      "estimate": 0.07700258566187455,
+      "level": 0.95,
+      "lower": 0.07677032868830941,
+      "standard_error": 0.00011850063337753402,
+      "upper": 0.0772348426354397
+    },
+    "calibration_bins": [
+      {
+        "bin": 1,
+        "events": 13868,
+        "maximum_predicted_risk": 0.04446272581336673,
+        "mean_predicted_risk": 0.03744205857600081,
+        "minimum_predicted_risk": 0.0303619565876162,
+        "n": 351278,
+        "observed_risk": 0.0394787034770182
+      },
+      {
+        "bin": 2,
+        "events": 18229,
+        "maximum_predicted_risk": 0.054531451350177125,
+        "mean_predicted_risk": 0.05028696595900323,
+        "minimum_predicted_risk": 0.04446272581336673,
+        "n": 351278,
+        "observed_risk": 0.05189337220093487
+      },
+      {
+        "bin": 3,
+        "events": 20689,
+        "maximum_predicted_risk": 0.060794319249681456,
+        "mean_predicted_risk": 0.05751173742151054,
+        "minimum_predicted_risk": 0.054531451350177125,
+        "n": 351278,
+        "observed_risk": 0.05889637267349507
+      },
+      {
+        "bin": 4,
+        "events": 22841,
+        "maximum_predicted_risk": 0.06772535451381938,
+        "mean_predicted_risk": 0.06437276059712257,
+        "minimum_predicted_risk": 0.060794319249681456,
+        "n": 351278,
+        "observed_risk": 0.06502257471290544
+      },
+      {
+        "bin": 5,
+        "events": 25301,
+        "maximum_predicted_risk": 0.07300656175398006,
+        "mean_predicted_risk": 0.07048022825988562,
+        "minimum_predicted_risk": 0.06772535451381938,
+        "n": 351278,
+        "observed_risk": 0.07202557518546564
+      },
+      {
+        "bin": 6,
+        "events": 26718,
+        "maximum_predicted_risk": 0.08017429215696689,
+        "mean_predicted_risk": 0.07644908987735233,
+        "minimum_predicted_risk": 0.07300656175398006,
+        "n": 351278,
+        "observed_risk": 0.0760594173275867
+      },
+      {
+        "bin": 7,
+        "events": 29511,
+        "maximum_predicted_risk": 0.08993552493474385,
+        "mean_predicted_risk": 0.08468962974100247,
+        "minimum_predicted_risk": 0.08017429215696689,
+        "n": 351278,
+        "observed_risk": 0.08401038493728614
+      },
+      {
+        "bin": 8,
+        "events": 32971,
+        "maximum_predicted_risk": 0.10517611785994596,
+        "mean_predicted_risk": 0.09698271848053737,
+        "minimum_predicted_risk": 0.08993560714326794,
+        "n": 351278,
+        "observed_risk": 0.09386013356942365
+      },
+      {
+        "bin": 9,
+        "events": 40208,
+        "maximum_predicted_risk": 0.1393911855576479,
+        "mean_predicted_risk": 0.11898171105422314,
+        "minimum_predicted_risk": 0.10517611785994596,
+        "n": 351278,
+        "observed_risk": 0.11446205000028467
+      },
+      {
+        "bin": 10,
+        "events": 77276,
+        "maximum_predicted_risk": 0.6789769056732553,
+        "mean_predicted_risk": 0.21731931389376957,
+        "minimum_predicted_risk": 0.1393911855576479,
+        "n": 351278,
+        "observed_risk": 0.21998531077949657
+      }
+    ],
+    "metrics": {
+      "auroc": 0.6472897144705715,
+      "average_precision": 0.17790121602657108,
+      "brier_score": 0.07700258566187455,
+      "calibration_intercept": -0.012222947504754562,
+      "calibration_slope": 0.9938127363437099,
+      "events": 307612,
+      "log_loss": 0.2830051909111131,
+      "mean_predicted_risk": 0.08745162138604076,
+      "n": 3512780,
+      "pr_auc": 0.17790121602657108,
+      "pr_auc_trapezoidal": 0.17789737258238247,
+      "prevalence": 0.0875693894863897
+    },
+    "runtime": {
+      "device": "mps",
+      "inference_seconds": 56.845995915995445,
+      "raw_mean_probability": 0.08573996275663376
+    },
+    "threshold_metrics": {
+      "f1_score": 0.2350618658692278,
+      "false_negative": 229085,
+      "false_negative_rate": 0.7447206220823634,
+      "false_positive": 282000,
+      "n": 3512780,
+      "negative_predictive_value": 0.9273265819716882,
+      "positive_predictive_value": 0.2178117034230446,
+      "selection_rate": 0.10263295737279306,
+      "sensitivity": 0.2552793779176365,
+      "specificity": 0.9120170923957808,
+      "threshold": 0.13800747521265339,
+      "true_negative": 2923168,
+      "true_positive": 78527
+    }
+  },
+  "maximum_source_row_number": 3638436,
+  "minimum_source_row_number": 1,
+  "n": 3512780,
+  "paired_ft_minus_hgb": {
+    "auroc": {
+      "estimate": -0.001220884273837708,
+      "level": 0.95,
+      "lower": -0.0014290910429116074,
+      "standard_error": 0.00010622989540430742,
+      "upper": -0.0010126775047638085
+    },
+    "average_precision": -0.002443146062339835,
+    "brier_score": {
+      "estimate": 9.928735357317393e-05,
+      "level": 0.95,
+      "lower": 8.943397877021739e-05,
+      "standard_error": 5.027324420590732e-06,
+      "upper": 0.00010914072837613046
+    }
+  },
+  "post_test_refitting_performed": false,
+  "practical_added_value_criteria": {
+    "maximum_brier_deterioration": 0.0002,
+    "minimum_auroc_improvement_over_hgb": 0.005,
+    "minimum_average_precision_improvement_over_hgb": 0.005
+  },
+  "practical_added_value_met": false,
+  "reporting_status": "post_hoc_exploratory",
+  "status": "EXPLORATORY_2024_EVALUATION_COMPLETE",
+  "total_runtime_seconds": 102.680736624985
+}

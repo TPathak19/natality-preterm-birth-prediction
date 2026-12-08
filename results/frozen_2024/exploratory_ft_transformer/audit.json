@@ -1,0 +1,40 @@
+{
+  "audited_at_utc": "2026-11-25T19:31:00.151511+00:00",
+  "checks": {
+    "all_locked_hgb_metrics_reproduced_exactly": true,
+    "calibration_recorded_unchanged": true,
+    "cohort_size_matches_frozen_expectation": true,
+    "data_hash_matches_frozen_expectation": true,
+    "evaluation_status_complete": true,
+    "event_count_matches_frozen_expectation": true,
+    "freeze_hash_matches_completion_manifest": true,
+    "freeze_hash_matches_result": true,
+    "model_recorded_unchanged": true,
+    "no_post_test_refitting": true,
+    "one_use_output_directory_present": true,
+    "practical_added_value_not_met": true,
+    "reporting_status_is_post_hoc_exploratory": true,
+    "result_hash_matches_completion_manifest": true,
+    "single_run_recorded_complete": true,
+    "threshold_recorded_unchanged": true
+  },
+  "completion_manifest_sha256": "3118e15a30f67a7fc425f49786617f02596944b0172ae7963adef2f7a482de0a",
+  "freeze_sha256": "278e64c46378989a39a53a1f9183a6f8459017e61a5de33025b9ac8f2e8c4920",
+  "locked_hgb_exact_metric_checks": {
+    "auroc": true,
+    "average_precision": true,
+    "brier_score": true,
+    "calibration_intercept": true,
+    "calibration_slope": true,
+    "events": true,
+    "log_loss": true,
+    "mean_predicted_risk": true,
+    "n": true,
+    "pr_auc": true,
+    "pr_auc_trapezoidal": true,
+    "prevalence": true
+  },
+  "result_sha256": "7051068baf1e961270910ba1615534ac939d8845fd1a5022d1e88d502255d86b",
+  "scope": "aggregate artefacts only; record-level 2024 data not opened",
+  "status": "PASS"
+}

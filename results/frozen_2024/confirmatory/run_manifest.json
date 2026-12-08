@@ -1,0 +1,127 @@
+{
+  "generated_at_utc": "2026-11-18T14:04:50.983321+00:00",
+  "mode": "execute",
+  "evaluated_year": 2024,
+  "development_limit": null,
+  "locked_result": true,
+  "post_test_refitting_performed": false,
+  "protocol_checks": {
+    "protocol_sha256": "98df774efa466353b9b633d694d0b9a13f2eb7c5d3401a1181961740bed8fc4e",
+    "analysis_matrix_sha256": "c2d313bbf5197e1615b5e0addef8d64e2a4f563414d73f1aecf54caf3710c370",
+    "feature_config_sha256": "cb0672473aa49379101fcf288fb2035bb1a8d70135f1b59be53c9c637edca8bd",
+    "model_artifacts": {
+      "ptb_prenatal__logistic_l2": "ee8f180e3bd5a0816b9366f9dd26db0a791691a4057d62c763b4a3e1b4e7a327",
+      "ptb_prenatal__spline_logistic_sensitivity": "8347e42d4c56c9871a3b4dc3336bd7b117558e56f91c582dcfc1cb35479a0963",
+      "ptb_prenatal__histogram_gradient_boosting": "c518fdb54fd3f08c90cb3bbfec09f82923d155784842be270241ad811b5f080e",
+      "ptb_prenatal__explainable_boosting_machine": "7ab75899147429e64e99e0950e352ffd11f12a2e2fd0ea85ae1a207504248977",
+      "ptb_extended__logistic_l2": "2a5b6157d44dbd009568a773cbe030ad410e2b4bd7364a12ae298022ffafb8e6",
+      "ptb_extended__histogram_gradient_boosting": "3ed0ee08284692d9b21505e6fac02964246a658d80383a4fed5c0dec157a9937",
+      "ptb_extended__explainable_boosting_machine": "04fa6ab7912e33f17fdd4cd3f3ed3b46ff41c3979569c93b70137fd22ad11ff6",
+      "ptb_retrospective__logistic_l2": "c8903ccea3bb1d4478ad7c108e72066f6165ed5f44e5cfc48e41bffc73b4157c",
+      "ptb_retrospective__histogram_gradient_boosting": "e42f99c77a79477c59ba8ccd502ac7c3ac799d4b3512980f405049c7de864a94",
+      "ptb_retrospective__explainable_boosting_machine": "40a151a02b6b7a7132c3e9167ad2e0f09798c40362731f12ab707f6a1c6203a9",
+      "lbw_prenatal__logistic_l2": "dbd417a555e67d989868476a85c909498e03f910d82735c85f86de4646ef0106",
+      "lbw_prenatal__histogram_gradient_boosting": "b291032a943dee39d022a71f44dc8ce6dd8b7098bd9002ea139203becb38e00a",
+      "lbw_prenatal__explainable_boosting_machine": "a72506a9d4c97339319b5e9978eae4bb5925c0c138dabec104bafe4e8ac236a4",
+      "lbw_extended__logistic_l2": "92cde7fd562fadd5a86e67e4ec92fa7b9de68a22e3a70aeb2085838672333f1d",
+      "lbw_extended__histogram_gradient_boosting": "4a453f2295a5ebf43b482b83bf56461088baba5fe5582bcc00ecf98f8ed5e61c",
+      "lbw_extended__explainable_boosting_machine": "d146f8342c884824479d78034daa072a1bb0d79dfac3050ac7a653913afb3044",
+      "lbw_retrospective__logistic_l2": "ade44a3c94aac44a99651bafc4159aa13c7acbebf14ce91392f8930836e7a5d0",
+      "lbw_retrospective__histogram_gradient_boosting": "e54a71eaadba52e89410c1a0684c2dbfdf9631b73c7a95bf53d0c5c2e8feb9b4",
+      "lbw_retrospective__explainable_boosting_machine": "1631d1397e8ad388edb00cadfcb5ba69634703df15a3444f3008bba982a27656",
+      "lbw_term_prenatal_sensitivity__logistic_l2": "6b1715b4c0e8e762a2485609ce4147485df82c8b5a27484e1f2747d8bb8658e5",
+      "lbw_term_prenatal_sensitivity__histogram_gradient_boosting": "5878735a8bf89bef93c509ae5b3aa54f9d5cc42e41c52e588b3be39b9cae4e14"
+    },
+    "raw_2024_archive_sha256": "8ce1c61bc055b3327311985f918db5387ea6a1ed7d34b367afe30f468b92225a",
+    "blind_validation_report_sha256": "28be141c4d1f6a2a5521b6c4e96bcd061c21c620540ae652bc63033b4d7cc1ac"
+  },
+  "data_sha256": "5ebbb59f630443e8225365a488fd0560ea07ba4d61b369ffc9881c8566f3e3c5",
+  "analyses": [
+    {
+      "analysis_id": "ptb_prenatal",
+      "n": 3512780,
+      "events": 307612,
+      "prevalence": 0.0875693894863897,
+      "success": {
+        "primary_brier_lower_than_reference": true,
+        "primary_brier_no_worse_than_logistic": true,
+        "primary_auroc_lower_ci_above_chance": true
+      }
+    },
+    {
+      "analysis_id": "ptb_extended",
+      "n": 3512780,
+      "events": 307612,
+      "prevalence": 0.0875693894863897,
+      "success": {
+        "primary_brier_lower_than_reference": true,
+        "primary_brier_no_worse_than_logistic": true,
+        "primary_auroc_lower_ci_above_chance": true
+      }
+    },
+    {
+      "analysis_id": "ptb_retrospective",
+      "n": 3512780,
+      "events": 307612,
+      "prevalence": 0.0875693894863897,
+      "success": {
+        "primary_brier_lower_than_reference": true,
+        "primary_brier_no_worse_than_logistic": true,
+        "primary_auroc_lower_ci_above_chance": true
+      }
+    },
+    {
+      "analysis_id": "lbw_prenatal",
+      "n": 3514422,
+      "events": 245967,
+      "prevalence": 0.06998789559136609,
+      "success": {
+        "primary_brier_lower_than_reference": true,
+        "primary_brier_no_worse_than_logistic": true,
+        "primary_auroc_lower_ci_above_chance": true
+      }
+    },
+    {
+      "analysis_id": "lbw_extended",
+      "n": 3514422,
+      "events": 245967,
+      "prevalence": 0.06998789559136609,
+      "success": {
+        "primary_brier_lower_than_reference": true,
+        "primary_brier_no_worse_than_logistic": true,
+        "primary_auroc_lower_ci_above_chance": true
+      }
+    },
+    {
+      "analysis_id": "lbw_retrospective",
+      "n": 3514422,
+      "events": 245967,
+      "prevalence": 0.06998789559136609,
+      "success": {
+        "primary_brier_lower_than_reference": true,
+        "primary_brier_no_worse_than_logistic": true,
+        "primary_auroc_lower_ci_above_chance": true
+      }
+    },
+    {
+      "analysis_id": "lbw_term_prenatal_sensitivity",
+      "n": 3204251,
+      "events": 89268,
+      "prevalence": 0.027859240739879616,
+      "success": {
+        "primary_brier_lower_than_reference": true,
+        "primary_brier_no_worse_than_logistic": true,
+        "primary_auroc_lower_ci_above_chance": true
+      }
+    }
+  ],
+  "outputs": [
+    "overall_metrics.csv",
+    "confidence_intervals.csv",
+    "paired_model_differences.csv",
+    "calibration_bins.csv",
+    "threshold_metrics.csv",
+    "subgroup_metrics.csv",
+    "run_manifest.json"
+  ]
+}

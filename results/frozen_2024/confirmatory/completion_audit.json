@@ -1,0 +1,56 @@
+{
+  "completed_at_utc": "2026-11-18T14:04:50.983321+00:00",
+  "status": "LOCKED_2024_EVALUATION_COMPLETE",
+  "evaluated_year": 2024,
+  "locked_result": true,
+  "post_test_refitting_performed": false,
+  "development_specification_closed": true,
+  "frozen_input_hashes": {
+    "protocol_sha256": "98df774efa466353b9b633d694d0b9a13f2eb7c5d3401a1181961740bed8fc4e",
+    "analysis_matrix_sha256": "c2d313bbf5197e1615b5e0addef8d64e2a4f563414d73f1aecf54caf3710c370",
+    "feature_config_sha256": "cb0672473aa49379101fcf288fb2035bb1a8d70135f1b59be53c9c637edca8bd",
+    "evaluation_command_sha256": "23542f78f726e0aa357ed46ed4d7262a897cb1a192b2c8b4c2f3958abf2b3766",
+    "raw_2024_archive_sha256": "8ce1c61bc055b3327311985f918db5387ea6a1ed7d34b367afe30f468b92225a"
+  },
+  "harmonised_data": {
+    "path": "data/interim/natality_harmonised/natality_2024_harmonised.parquet",
+    "sha256": "5ebbb59f630443e8225365a488fd0560ea07ba4d61b369ffc9881c8566f3e3c5",
+    "written_singleton_us_resident_records": 3517151,
+    "ptb_eligible_records": 3512780,
+    "ptb_events": 307612,
+    "lbw_eligible_records": 3514422,
+    "lbw_events": 245967
+  },
+  "output_hashes": {
+    "overall_metrics.csv": "70f538ce578b5d8c27e962d21274549eac2ce1b8d656c9dc9cbd4c05bf835b00",
+    "confidence_intervals.csv": "b8acc42d5b16ce006c2f228413bc962665beba0adcd833ba1ea18ffd423945ea",
+    "paired_model_differences.csv": "9fba52703efd5155cea8891d630974152fb64c24fc726e15febbc92ae98db4dc",
+    "calibration_bins.csv": "937e1601e50b149915123fa49bd185e7c7eee5d31ad0e966e0250d6dcf5cc386",
+    "threshold_metrics.csv": "057df6f46be6b487af45725553e8efb0fa5f1bfe1aa21adde5fb499dda77ca8e",
+    "subgroup_metrics.csv": "55bf571b2f21633c7f1295d54a03577d5ec6e62fdc50caaa4fc3ee0e59ad85a7",
+    "run_manifest.json": "cc4187cd4e4877e952ad969a9489938dd5210548797dfcd4a81ab3ee15276514"
+  },
+  "primary_model_results": [
+    {"analysis_id": "ptb_prenatal", "auroc": 0.648511, "auroc_95_ci": [0.647452, 0.649569], "average_precision": 0.180344, "brier_score": 0.076903, "calibration_slope": 0.995307},
+    {"analysis_id": "ptb_extended", "auroc": 0.692774, "auroc_95_ci": [0.691752, 0.693795], "average_precision": 0.213165, "brier_score": 0.075272, "calibration_slope": 0.989484},
+    {"analysis_id": "ptb_retrospective", "auroc": 0.815560, "auroc_95_ci": [0.814779, 0.816341], "average_precision": 0.376517, "brier_score": 0.066413, "calibration_slope": 1.004794},
+    {"analysis_id": "lbw_prenatal", "auroc": 0.652995, "auroc_95_ci": [0.651871, 0.654118], "average_precision": 0.136470, "brier_score": 0.063405, "calibration_slope": 0.993075},
+    {"analysis_id": "lbw_extended", "auroc": 0.690514, "auroc_95_ci": [0.689413, 0.691616], "average_precision": 0.163217, "brier_score": 0.062390, "calibration_slope": 0.992401},
+    {"analysis_id": "lbw_retrospective", "auroc": 0.797172, "auroc_95_ci": [0.796245, 0.798099], "average_precision": 0.319393, "brier_score": 0.056013, "calibration_slope": 1.002990},
+    {"analysis_id": "lbw_term_prenatal_sensitivity", "auroc": 0.638565, "auroc_95_ci": [0.636744, 0.640385], "average_precision": 0.049390, "brier_score": 0.026874, "calibration_slope": 1.012990}
+  ],
+  "subgroup_reporting": {
+    "rows": 308,
+    "reported": 306,
+    "suppressed": 2,
+    "suppression_reason": "Below frozen minimum cell-size rule"
+  },
+  "immutable_after_unblinding": [
+    "model artifacts",
+    "feature sets",
+    "preprocessing",
+    "calibration maps",
+    "decision thresholds",
+    "primary and sensitivity analysis definitions"
+  ]
+}

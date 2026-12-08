@@ -1,0 +1,10 @@
+{
+  "calibration_unchanged": true,
+  "freeze": "config/ft_transformer_extension_freeze.json",
+  "freeze_sha256": "278e64c46378989a39a53a1f9183a6f8459017e61a5de33025b9ac8f2e8c4920",
+  "models_unchanged": true,
+  "result": "reports/deep_learning_extension/exploratory_2024/exploratory_2024_results.json",
+  "result_sha256": "7051068baf1e961270910ba1615534ac939d8845fd1a5022d1e88d502255d86b",
+  "single_run_complete": true,
+  "threshold_unchanged": true
+}

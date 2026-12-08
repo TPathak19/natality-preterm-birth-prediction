@@ -13,7 +13,7 @@ __pycache__/
 !.env.example
 
 # Research data and generated artifacts
-data/
+/data/
 artifacts/
 reports/
 outputs/

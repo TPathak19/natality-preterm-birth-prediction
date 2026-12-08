@@ -72,6 +72,15 @@ Use `--help` on an individual module to inspect its paths, limits, and safety
 controls. Generated datasets, reports, and model artifacts remain local and are
 ignored by Git.
 
+## Frozen results
+
+The repository includes the compact, aggregate outputs from the locked 2024
+temporal evaluation under [`results/frozen_2024/`](results/frozen_2024/). The
+confirmatory results and the post-hoc exploratory FT-Transformer extension are
+kept separate, with manifests, integrity hashes, provenance notes, and subgroup
+suppression information. No record-level data or individual predictions are
+included.
+
 ## Scope and responsible use
 
 This is research software, not a clinical decision-support system. It has not
