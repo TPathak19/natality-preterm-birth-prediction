@@ -10,6 +10,36 @@ This repository contains the analysis code, prespecified configuration, and
 frozen aggregate results. It does **not** contain individual-level data, fitted
 models, or thesis and proposal documents.
 
+Latest thesis snapshot: [`thesis-final-v1.0.1`](https://github.com/TPathak19/natality-preterm-birth-prediction/releases/tag/thesis-final-v1.0.1)
+
+## Study overview
+
+The study evaluates preterm birth (PTB) and low birthweight (LBW) prediction
+using singleton US-resident births in the CDC/NCHS natality public-use files.
+It compares logistic regression, histogram gradient boosting (HGB),
+explainable boosting machines, spline logistic regression, and a separate
+exploratory FT-Transformer extension across prenatal, extended-pregnancy, and
+retrospective predictor sets.
+
+| Data year | Prespecified role |
+|---|---|
+| 2022 | Model development |
+| 2023 | Selection, calibration, and threshold setting |
+| 2024 | One-time locked temporal evaluation |
+
+## Results at a glance
+
+The principal prenatal HGB results from the locked 2024 evaluation were:
+
+| Outcome | AUROC | Average precision | Brier score |
+|---|---:|---:|---:|
+| Preterm birth | 0.649 | 0.180 | 0.0769 |
+| Low birthweight | 0.653 | 0.136 | 0.0634 |
+
+Retrospective models are methodological benchmarks, not antenatal prediction
+systems. See the [complete frozen-results summary](results/frozen_2024/confirmatory/RESULTS_SUMMARY.md)
+for confidence intervals, model comparisons, thresholds, and subgroup audits.
+
 ## Repository contents
 
 - `src/data`: fixed-width record parsing and harmonisation
@@ -36,6 +66,18 @@ uv run python scripts/verify_frozen_results.py
 
 Alternatively, install the project with a compatible Python package manager
 using `pyproject.toml`.
+
+## Reproducibility
+
+- **Verify the published snapshot without data:** run
+  `uv run python scripts/verify_frozen_results.py`.
+- **Test the public code without data:** run `uv run pytest`.
+- **Reproduce data processing and model training:** download the official CDC
+  files and follow the commands below. This requires substantially more time,
+  storage, and computation than snapshot verification.
+
+Exact reevaluation also requires the frozen fitted artifacts, which are
+identified by hash but are not distributed in this repository.
 
 ## Data
 
@@ -97,9 +139,14 @@ included.
 
 This is research software, not a clinical decision-support system. It has not
 been validated for patient care, and its outputs must not be used to make
-clinical decisions. Users are responsible for following the CDC data terms and
-for evaluating limitations, bias, calibration, and applicability in their own
-setting.
+clinical decisions.
+
+Important limitations include validation in a single temporal test year,
+reliance on US natality public-use records, and the lack of external validation
+in other populations. Retrospective predictors are unavailable for antenatal
+decision-making, and subgroup audit results should not be interpreted as proof
+of equal performance or fairness. Users are responsible for following the CDC
+data terms and evaluating applicability in their own setting.
 
 ## License and citation
 
