@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "source": "CDC/NCHS Vital Statistics Online Data Portal",
+  "files": {
+    "Nat2022us.zip": {
+      "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/DVS/natality/Nat2022us.zip",
+      "bytes": 222103574,
+      "sha256": "d0b5c283e695e928c51f94aa55b02ed70c6a319bfb09eb95a994728d48416adc"
+    },
+    "Nat2023us.zip": {
+      "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/DVS/natality/Nat2023us.zip",
+      "bytes": 229522736,
+      "sha256": "4474daab3475af096397e26ed5fdb541b1df59ee9b555fc0b31db84c44d83663"
+    },
+    "Nat2024us.zip": {
+      "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/DVS/natality/Nat2024us.zip",
+      "bytes": 231829759,
+      "sha256": "8ce1c61bc055b3327311985f918db5387ea6a1ed7d34b367afe30f468b92225a"
+    },
+    "UserGuide2022.pdf": {
+      "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/DVS/natality/UserGuide2022.pdf",
+      "bytes": 1238199,
+      "sha256": "fa92a64befb4fa404e24b8c56548a0687b0b65a64cb4812073408d43afa8dec6"
+    },
+    "UserGuide2023.pdf": {
+      "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/DVS/natality/UserGuide2023.pdf",
+      "bytes": 1775336,
+      "sha256": "1b6bde59483c1fc0c34391c1a4e28ad6b48e182663b06854d06319fbd55efa76"
+    },
+    "UserGuide2024.pdf": {
+      "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/DVS/natality/UserGuide2024.pdf",
+      "bytes": 2298152,
+      "sha256": "7fb7ad1831c5021fc0b87b86d3713a00f733cc9d6ce183a597c9a63536d2fd88"
+    }
+  }
+}

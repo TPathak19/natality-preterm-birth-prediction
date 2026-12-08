@@ -4,9 +4,11 @@ Reproducible Python code for developing and evaluating preterm birth prediction
 models with the US Centers for Disease Control and Prevention (CDC) National
 Center for Health Statistics natality public-use files.
 
-This repository contains the analysis code and prespecified configuration only.
-It does **not** contain individual-level data, fitted models, generated results,
-or thesis and proposal documents.
+[![CI](https://github.com/TPathak19/natality-preterm-birth-prediction/actions/workflows/ci.yml/badge.svg)](https://github.com/TPathak19/natality-preterm-birth-prediction/actions/workflows/ci.yml)
+
+This repository contains the analysis code, prespecified configuration, and
+frozen aggregate results. It does **not** contain individual-level data, fitted
+models, or thesis and proposal documents.
 
 ## Repository contents
 
@@ -27,8 +29,9 @@ or thesis and proposal documents.
 Create the environment and run the tests:
 
 ```bash
-uv sync --dev
+uv sync --locked --dev
 uv run pytest
+uv run python scripts/verify_frozen_results.py
 ```
 
 Alternatively, install the project with a compatible Python package manager
@@ -44,8 +47,17 @@ source with:
 uv run python scripts/download_cdc_natality.py
 ```
 
-The download is large. The script validates the archives and records file
-hashes in a local manifest under `data/raw/cdc_natality/`.
+The complete download is large. Select individual years by repeating `--year`
+and choose a different directory with `--destination`:
+
+```bash
+uv run python scripts/download_cdc_natality.py --year 2022 --year 2023
+```
+
+The script validates every file against the versioned registry in
+[`config/cdc_natality_checksums.json`](config/cdc_natality_checksums.json),
+checks ZIP integrity, and writes a local manifest under
+`data/raw/cdc_natality/`.
 
 Create development-year harmonised extracts with:
 

@@ -3,22 +3,67 @@
 
 from __future__ import annotations
 
+import argparse
 import concurrent.futures
 import hashlib
 import json
 import ssl
 import urllib.request
 import zipfile
+from collections.abc import Sequence
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any
+
+import certifi
 
 
 BASE_DATA = "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/DVS/natality"
 BASE_DOCS = "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/DVS/natality"
 YEARS = (2022, 2023, 2024)
 PARTS = 8
-DEST = Path("data/raw/cdc_natality")
-SSL_CONTEXT = ssl.create_default_context(cafile="/etc/ssl/cert.pem")
+DEFAULT_DESTINATION = Path("data/raw/cdc_natality")
+DEFAULT_CHECKSUMS = Path(__file__).resolve().parents[1] / "config" / "cdc_natality_checksums.json"
+SSL_CONTEXT = ssl.create_default_context(cafile=certifi.where())
+
+
+def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--year",
+        type=int,
+        action="append",
+        choices=YEARS,
+        help="Year to download; repeat for multiple years (default: all years)",
+    )
+    parser.add_argument("--destination", type=Path, default=DEFAULT_DESTINATION)
+    parser.add_argument("--checksums", type=Path, default=DEFAULT_CHECKSUMS)
+    return parser.parse_args(argv)
+
+
+def load_checksum_registry(path: Path) -> dict[str, Any]:
+    registry = json.loads(path.read_text())
+    if registry.get("version") != 1 or not isinstance(registry.get("files"), dict):
+        raise ValueError(f"Unsupported checksum registry: {path}")
+    return registry
+
+
+def build_downloads(
+    years: Sequence[int], destination: Path, registry: dict[str, Any]
+) -> list[tuple[str, Path, dict[str, Any]]]:
+    downloads = []
+    for year in years:
+        for url, name in (
+            (f"{BASE_DATA}/Nat{year}us.zip", f"Nat{year}us.zip"),
+            (f"{BASE_DOCS}/UserGuide{year}.pdf", f"UserGuide{year}.pdf"),
+        ):
+            expected = registry["files"].get(name)
+            if expected is None:
+                raise ValueError(f"No frozen checksum for {name}")
+            if expected.get("url") != url:
+                raise ValueError(f"Registry URL mismatch for {name}")
+            downloads.append((url, destination / name, expected))
+    return downloads
 
 
 def remote_size(url: str) -> int:
@@ -41,8 +86,10 @@ def download_range(url: str, path: Path, start: int, end: int) -> None:
         raise RuntimeError(f"Incomplete part {path}: expected {expected} bytes")
 
 
-def download_file(url: str, destination: Path) -> None:
+def download_file(url: str, destination: Path, expected_bytes: int) -> None:
     size = remote_size(url)
+    if size != expected_bytes:
+        raise RuntimeError(f"Remote size mismatch for {url}: expected {expected_bytes}, got {size}")
     if destination.exists() and destination.stat().st_size == size:
         return
     part_dir = destination.with_suffix(destination.suffix + ".parts")
@@ -73,39 +120,59 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def main() -> None:
-    DEST.mkdir(parents=True, exist_ok=True)
-    downloads = []
-    for year in YEARS:
-        downloads.append((f"{BASE_DATA}/Nat{year}us.zip", DEST / f"Nat{year}us.zip"))
-        downloads.append((f"{BASE_DOCS}/UserGuide{year}.pdf", DEST / f"UserGuide{year}.pdf"))
+def validate_download(path: Path, url: str, expected: dict[str, Any]) -> dict[str, Any]:
+    actual_bytes = path.stat().st_size
+    actual_sha256 = sha256(path)
+    if actual_bytes != expected["bytes"]:
+        raise RuntimeError(
+            f"File size mismatch for {path}: expected {expected['bytes']}, got {actual_bytes}"
+        )
+    if actual_sha256 != expected["sha256"]:
+        raise RuntimeError(
+            f"SHA-256 mismatch for {path}: expected {expected['sha256']}, got {actual_sha256}"
+        )
+
+    if path.suffix == ".zip":
+        with zipfile.ZipFile(path) as archive:
+            bad_member = archive.testzip()
+            members = archive.namelist()
+        if bad_member:
+            raise RuntimeError(f"Corrupt ZIP member in {path}: {bad_member}")
+    else:
+        members = []
+
+    return {
+        "name": path.name,
+        "url": url,
+        "bytes": actual_bytes,
+        "sha256": actual_sha256,
+        "archive_members": members,
+    }
+
+
+def main(argv: Sequence[str] | None = None) -> None:
+    args = parse_args(argv)
+    years = tuple(dict.fromkeys(args.year or YEARS))
+    registry = load_checksum_registry(args.checksums)
+    downloads = build_downloads(years, args.destination, registry)
+    args.destination.mkdir(parents=True, exist_ok=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=len(downloads)) as pool:
-        list(pool.map(lambda args: download_file(*args), downloads))
+        list(
+            pool.map(
+                lambda item: download_file(item[0], item[1], int(item[2]["bytes"])),
+                downloads,
+            )
+        )
 
     manifest = {
         "downloaded_at_utc": datetime.now(timezone.utc).isoformat(),
         "source": "CDC/NCHS Vital Statistics Online Data Portal",
+        "checksum_registry_version": registry["version"],
         "files": [],
     }
-    for url, path in downloads:
-        if path.suffix == ".zip":
-            with zipfile.ZipFile(path) as archive:
-                bad_member = archive.testzip()
-                members = archive.namelist()
-            if bad_member:
-                raise RuntimeError(f"Corrupt ZIP member in {path}: {bad_member}")
-        else:
-            members = []
-        manifest["files"].append(
-            {
-                "name": path.name,
-                "url": url,
-                "bytes": path.stat().st_size,
-                "sha256": sha256(path),
-                "archive_members": members,
-            }
-        )
-    (DEST / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    for url, path, expected in downloads:
+        manifest["files"].append(validate_download(path, url, expected))
+    (args.destination / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
 
 if __name__ == "__main__":
